@@ -1,0 +1,11 @@
+# Settings of the trivia night
+name: Trivia Night
+rounds: 4
+minutes_per_round: 15
+teams_allowed: true
+languages:
+  - English
+  - Spanish
+prizes:
+  first: Dinner for two
+  second: Movie tickets
