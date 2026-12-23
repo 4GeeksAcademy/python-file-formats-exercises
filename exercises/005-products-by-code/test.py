@@ -1,0 +1,81 @@
+import importlib.util
+import json
+import shutil
+from pathlib import Path
+
+import pytest
+
+FOLDER = Path(__file__).resolve().parent
+OUTPUT = "products.json"
+INPUTS = {'products.csv': 'code,name,price\n'
+                 'K-01,Frying pan,24.90\n'
+                 'K-02,"Knife, large",15.50\n'
+                 'B-01,Shower curtain,12.00\n'}
+EXPECTED = {'K-01': {'name': 'Frying pan', 'price': 24.9},
+ 'K-02': {'name': 'Knife, large', 'price': 15.5},
+ 'B-01': {'name': 'Shower curtain', 'price': 12.0}}
+OTHER_INPUTS = {'products.csv': 'code,name,price\nZ-9,Niño mug,7.25\n'}
+OTHER_EXPECTED = {'Z-9': {'name': 'Niño mug', 'price': 7.25}}
+
+
+def run_app(folder):
+    """Delete the previous output, run app.py in a folder and return the path of the new output."""
+    output = folder / OUTPUT
+    output.unlink(missing_ok=True)
+    spec = importlib.util.spec_from_file_location("student_app", folder / "app.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    assert output.exists(), f"The program did not create {OUTPUT} next to app.py"
+    return output
+
+
+def run_with(folder, inputs):
+    """Run a copy of app.py with other input files."""
+    shutil.copy(FOLDER / "app.py", folder)
+    for name, text in inputs.items():
+        (folder / name).write_text(text, encoding="utf-8")
+    return run_app(folder)
+
+
+def read_output(path):
+    with open(path, encoding="utf-8") as file:
+        text = file.read()
+    try:
+        return json.loads(text)
+    except json.JSONDecodeError as error:
+        pytest.fail(f"{OUTPUT} is not valid JSON: {error}")
+
+
+def check(path, expected):
+    data = read_output(path)
+    # json.dumps also compares the types: 1, 1.0, true and "1" are different
+    if json.dumps(data, sort_keys=True) == json.dumps(expected, sort_keys=True):
+        return
+    assert type(data) is type(expected), f"{OUTPUT} should have a {type(expected).__name__}, but it has a {type(data).__name__}"
+    assert len(data) == len(expected), f"{OUTPUT} should have {len(expected)} elements, but it has {len(data)}"
+    keys = range(len(expected)) if isinstance(expected, list) else expected
+    for key in keys:
+        found = data[key] if isinstance(expected, list) or key in data else "nothing"
+        assert json.dumps(found, sort_keys=True) == json.dumps(expected[key], sort_keys=True), f"Expected {expected[key]!r}, but found {found!r}"
+
+
+@pytest.mark.it("The program should create products.json")
+def test_creates_file():
+    run_app(FOLDER)
+
+
+@pytest.mark.it("products.json should have the expected data")
+def test_content():
+    check(run_app(FOLDER), EXPECTED)
+
+
+@pytest.mark.it("The program should also work with other data")
+def test_other_data(tmp_path):
+    check(run_with(tmp_path, OTHER_INPUTS), OTHER_EXPECTED)
+
+
+@pytest.mark.it("The program should not change the original data")
+def test_inputs_are_the_same():
+    run_app(FOLDER)
+    for name, text in INPUTS.items():
+        assert (FOLDER / name).read_text(encoding="utf-8") == text, f"{name} changed. Only write in {OUTPUT}"

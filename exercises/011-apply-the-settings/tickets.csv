@@ -1,0 +1,5 @@
+name,type,price
+General ticket,adult,12.00
+Student ticket,student,8.00
+"Guided tour, 1 hour",adult,18.50
+Retired ticket,senior,9.00

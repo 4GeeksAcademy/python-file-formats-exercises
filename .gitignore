@@ -34,3 +34,14 @@ conftest.py
 # Files created by the exercises
 /exercises/003-books-to-json/books.json
 /exercises/012-empty-is-null/plants.json
+/exercises/002-write-the-packing-list/packing.txt
+/exercises/004-prices-are-numbers/products.json
+/exercises/005-products-by-code/products.json
+/exercises/006-orders-with-lines/orders.json
+/exercises/007-contacts-to-csv/contacts.csv
+/exercises/008-missing-phone/students.csv
+/exercises/009-flat-addresses/customers.csv
+/exercises/011-apply-the-settings/final_prices.json
+/exercises/013-yes-and-no/answers.json
+/exercises/014-zero-is-not-empty/stores.json
+/exercises/015-books-in-stock/available.csv

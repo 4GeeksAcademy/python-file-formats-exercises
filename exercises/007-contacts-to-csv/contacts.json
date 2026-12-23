@@ -1,0 +1,5 @@
+[
+  {"name": "Ana Torres", "email": "ana@example.com", "city": "Madrid"},
+  {"city": "Bogotá", "name": "Reyes, Luis", "email": "luis@example.com"},
+  {"email": "mei@example.com", "city": "Lima", "name": "Mei Lin"}
+]

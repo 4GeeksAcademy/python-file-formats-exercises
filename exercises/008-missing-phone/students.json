@@ -1,0 +1,5 @@
+[
+  {"name": "Ana", "course": "Python", "phone": "555-0101"},
+  {"name": "Luis", "course": "Python"},
+  {"name": "Eva", "phone": "555-0103"}
+]

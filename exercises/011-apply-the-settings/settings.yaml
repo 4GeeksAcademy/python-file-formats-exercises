@@ -1,0 +1,5 @@
+# Change the discount here. The program doesn't need changes
+discount_percent: 25
+discounted_types:
+  - student
+  - senior

@@ -1,0 +1,5 @@
+[
+  {"name": "Ana Torres", "address": {"street": "Sol 4", "city": "Madrid"}},
+  {"name": "Luis Reyes", "address": {"city": "Medellín", "street": "Calle 10, 25"}},
+  {"name": "Mei Lin"}
+]
