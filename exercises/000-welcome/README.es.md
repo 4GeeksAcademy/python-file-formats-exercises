@@ -24,6 +24,6 @@ En este LearnPack vas a escribir pequeños programas que leen un archivo y crean
 
 > **Los archivos nuevos:** tu programa crea su archivo junto a `app.py`. Ábrelo para comprobar el resultado. Los tests lo borran, ejecutan tu programa y lo vuelven a leer, y también comprueban que los datos originales no cambiaron.
 
-Escribe tú el código, sin IA. Solo necesitas lo que ya aprendiste: funciones, listas, diccionarios y archivos.
+Escribe tú el código. Puedes usar la IA para hacer consultas y para avanzar cuando te atasques, pero no le pidas que escriba el código por ti. Solo necesitas lo que ya aprendiste: funciones, listas, diccionarios y archivos.
 
 Haz clic en **Next →** en la esquina superior derecha cuando quieras empezar.

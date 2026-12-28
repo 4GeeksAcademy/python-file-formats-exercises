@@ -24,6 +24,6 @@ In this LearnPack you will write small programs that read a file and create anot
 
 > **The new files:** your program creates its file next to `app.py`. Open it to check the result. The tests delete it, run your program and read it again, and they also check that the original data didn't change.
 
-Write the code yourself, without AI. You only need what you have already learned: functions, lists, dictionaries and files.
+Write the code yourself. You can use AI to ask questions and to move forward when you get stuck, but don't ask it to write the code for you. You only need what you have already learned: functions, lists, dictionaries and files.
 
 Click **Next →** in the top right corner when you are ready.
