@@ -1,6 +1,6 @@
 # `015` Libros disponibles
 
-Una librería quiere enviar a sus clientes un CSV con los libros que pueden comprar hoy. El archivo completo también tiene datos que los clientes no deben ver, como el coste de cada libro.
+Una librería quiere enviar a sus clientes un CSV con los libros que pueden comprar hoy. El archivo completo también tiene datos que los clientes no deben ver, como el costo de cada libro.
 
 Tienes que elegir las **filas** (solo algunos libros) y las **columnas** (solo algunos datos).
 
