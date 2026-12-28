@@ -69,8 +69,7 @@ Haz clic en **Run** para ejecutar tu `app.py` y en **Test** para evaluarlo.
 
 ## Sigue practicando
 
-- [Colecciones anidadas en Python](https://github.com/4GeeksAcademy/python-nested-collections-exercises/blob/main/README.es.md): para practicar antes listas y diccionarios.
-- [Master Python: Strings y colecciones](https://github.com/4GeeksAcademy/master-python-collections-exercises/blob/main/README.es.md): más ejercicios.
+- [Master Python: Colecciones y datos anidados](https://github.com/4GeeksAcademy/master-python-collections-exercises/blob/main/README.es.md): para practicar antes listas y diccionarios.
 
 ## Colaboradores
 
